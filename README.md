@@ -7,8 +7,14 @@
 <p align="center">The start page of the viewers and tools: the installed ones as tiles, one click starts one</p>
 
 The start page of the viewers and tools: CAD View, PDF View, Part View, Photo View, CIQ View, FITS View,
-GED View, MORSE Editor, SELforge and PC View as tiles, the installed ones with **Start**; a click starts
+GED View, MORSE Editor, CAN View, CAM View, Signal View, Build View, Flow View and PC View as tiles, and the SEL tools behind one tile (SELstart), the installed ones with **Start**; a click starts
 one in a window of its own.
+
+**SELstart** is the same start page with the SEL tools only (SELforge, SELect, SELscope,
+SELtrace, Build View, Flow View), built from the same sources. Start View has one tile for it, which starts
+it from the script next to its own (`bin/sel-start.js`, in the packages too). The command
+`sel-start` (or `start-view --set sel`) opens it without Start View, on a port of its own
+(8091); the packages do not put `sel-start` on the PATH yet.
 
 ## Installing
 
@@ -27,7 +33,7 @@ The SHA-256 of every file is in the notes of the release.
 
 ## Updates
 
-Start View looks for a newer release of itself and offers it in its toolbar: **Update Start View to x.y** fetches it, checks it, installs it and starts it again on the same address. The applications it shows offer their own new versions themselves.
+Start View looks for a newer release of itself and offers it in its status bar and in **File › Update Start View**: it fetches it, checks it, installs it and starts it again on the same address. On Windows the installer can replace the files only once Start View is closed: it closes (other windows of it too, asked if open), runs `setup.exe /S` and starts again; its steps in `%LOCALAPPDATA%\start-view\start-view-upgrade.log`. The applications offer their own new versions as well (`upgrade/`: the same code in each), and Start View updates them from their tiles.
 
 ## Running it
 
@@ -37,12 +43,29 @@ start-view --app            # in a window of its own (Edge, Chrome, Chromium; el
 start-view --no-open        # only the server: open the printed address yourself
 start-view --host 0.0.0.0   # the page for the whole LAN: the applications linked from it
 start-view --port 0         # on any free port (default: always 8090)
+sel-start                   # SELstart: the SEL tools only, on port 8091 (the same options)
 ```
 
-The page is always at <http://127.0.0.1:8090/> (a bookmark works); a second `start-view` only
-opens it. Started from the menu, it closes 15 s after its last window.
+The page is always at <http://127.0.0.1:8090/>; a second `start-view` only opens it. Started
+from the menu, it closes 15 s after its last window.
+
+The page needs the **key** of the user who runs it (`~/.cache/start-view/key`,
+`%LOCALAPPDATA%\start-view\key`, readable by that user only): `start-view` opens the page
+with it (`/?k=…`), and the browser keeps it, so a bookmark of the bare address works there
+afterwards. Without it the server answers nothing but the page's files: not another user of
+the computer, not a web page (the requests of other sites and other host names are refused
+as well), not a program that took the port first (a second start checks that the server
+there knows the key). Deleting the file makes a new key at the next start.
 
 ## Using it
+
+The window follows the family's interface manifest (`src/view-shell/docs/manifest-interfejsu.md`): the menu
+bar **File**, **View**, **Help**, the tiles, the rail with the **Program** panel (a paragraph on what a program is and what it
+does, from the tile's ⓘ) and the **Help** panel (the manual,
+`docs/manual.md` and `docs/podrecznik.md`, **F1**), the status bar; by mouse and by finger
+alike (44 px targets on a touch screen, the tooltip also for a held finger).
+
+!The window of Start View
 
 - **a tile** per application: its icon, name, version and where it was found, what it opens;
   the keys **1** to **9** start (or open) the tiles in order
@@ -63,14 +86,18 @@ opens it. Started from the menu, it closes 15 s after its last window.
   the tar.gz (macOS), fetched into `~/.local/share/start-view/apps/<command>/` (Windows:
   `%LOCALAPPDATA%\start-view\apps\<command>\`), kept only when its SHA-256 is the one of the
   release notes; no installation and no administrator. One fetched before and older than the
-  latest release gets **Update to x.y**; one installed otherwise (a package, a checkout) only
-  a *x.y released* link. The release is looked for first in `<repository>-release` (a public
+  latest release gets **Update to x.y**, and so does one put in place by its installer (the
+  Windows `setup.exe`, run again silently, for this user only; the `.deb` in `/opt/<command>`,
+  by `pkexec apt-get`, the desktop asking for the password), once it is stopped; one
+  installed otherwise (a checkout, the PATH, an AppImage of yours) only a *x.y released* link. The release is looked for first in `<repository>-release` (a public
   repository of the releases only, where `tools/mk_release.sh` publishes when it exists: no
-  token needed), then in the repository itself, private for now: the token is `GITHUB_TOKEN`
+  token needed; GitHub's answers are kept in `~/.cache/start-view/releases.json`, so a start
+  asks only what may have changed, and an unchanged answer is not counted against GitHub's
+  limit of 60 an hour), then in the repository itself (asked only with a token), private for now: the token is `GITHUB_TOKEN`
   (or `GH_TOKEN`), `githubToken` of `apps.json`, else that of `gh auth token` (`gh auth
   login`). A fine-grained token needs only *Contents: read-only* of the repositories. Not
   offered on the page for the LAN
-- **Update Start View to x.y** (in the toolbar, when its own repository has a newer release):
+- **File › Update Start View** (and the button in the status bar, when its own repository has a newer release):
   the start page updates itself the way it was installed and starts again on the same port;
   the open pages reload. The AppImage: the new one fetched and renamed over it (the same
   path). The `.deb`: installed with `pkexec apt-get` (the desktop asks for the password;
@@ -79,11 +106,15 @@ opens it. Started from the menu, it closes 15 s after its last window.
   `install.sh` run (for `/opt/start-view` through osascript: macOS asks for the password; none
   for `~/.local/opt/start-view`). Every package is checked against the
   SHA-256 of the release notes. A checkout (or a zip unpacked by hand) is not replaced: the
-  toolbar only says *Start View x.y released*. Applications started by the page that it
+  status bar only says *Start View x.y released*. Applications started by the page that it
   would stop anyway (PC View run for it) stop with the update
-- **⋯**: the light or dark theme and the language, English or Polish (the browser's at
+- **File › Look for the applications again** (F5), **File › Add a folder of checkouts…** (one
+  more folder of `checkouts` in `apps.json`)
+- **View › Theme**, **View › Language**: light or dark, English or Polish (the browser's at
   first); both remembered by the browser
-- the status bar: where the applications open, the configuration file, the version
+- **Help › About Start View**: the version, how it was installed, the configuration
+- the status bar: where the applications open, the update of Start View, the configuration
+  file
 
 ### Where the applications are looked for
 
@@ -98,6 +129,7 @@ For each application, in this order, the first one found:
 6. a checkout next to this one (and in the folders of `checkouts` in `apps.json`), built:
    `../CAD-View/bin/cad-viewer.js` with its `dist/`, run with the Node.js of the start page
 7. Linux: `<command>-*.AppImage` in `~/Applications`, `~/.local/bin`, `~/bin`, `~/Downloads`
+   (one in `~/Downloads` is not run before a click: its version is read from its name)
 
 The version shown is the application's own `--version`. The look-up is repeated on every
 refresh of the page (the ⟳ button), so an application installed meanwhile appears.
@@ -134,10 +166,24 @@ With `--host 0.0.0.0` (or an address of the computer) the start page is served t
 network and behaves as a server: the applications are started without a browser
 (`--no-open`), bound to the same address, and the tiles link to them (`/go/<command>`,
 which also starts one that is not running: a bookmark); **Stop** ends one, and all of them
-end with the start page. The applications are then reachable from the network too: use it
-on a trusted LAN (SELforge gives a shell; its address carries its token).
+end with the start page. The key is needed there too: `start-view` prints the address with
+it (`listening on http://…:8090/?k=…`), to be opened once in each browser of the LAN. The
+page goes over the network unencrypted, the key and SELforge's token with it, and the
+applications are then reachable from the network too: use it on a trusted LAN only
+(SELforge gives a shell).
+
+## Development
+
+`npm run dev` (vite on 4600, the server on 4610), `npm test` (unit tests), `npm run build`,
+then `npm run test:e2e` (the window in Chromium with a mouse and on a tablet; `playwright-core`
+and its Chromium, or `START_VIEW_CHROMIUM=<path>`) and `npm run screenshots` (the manual's
+images in `docs/img`, run twice: the Help panel shows the previous ones). The code shared by the
+family (the window, `shell/`; the update, `upgrade/`; the interface manifest) is the submodule
+`src/view-shell/` (the View-Shell repository): after a clone, `git submodule update --init`.
 
 ## Licence
 
 Copyright © 2026 Arkadiusz Raj (hijax_pl). GPL-3.0-only (`LICENSE`).
 
+
+The interface manifest of every program of the family (the menus, the toolbars, the zones of the window, touch): src/view-shell/docs/manifest-interfejsu.md (the View-Shell repository).
