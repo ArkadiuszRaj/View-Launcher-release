@@ -111,7 +111,8 @@ alike (44 px targets on a touch screen, the tooltip also for a held finger).
 - **File › Look for the applications again** (F5), **File › Add a folder of checkouts…** (one
   more folder of `checkouts` in `apps.json`)
 - **View › Theme**, **View › Language**: light or dark, English or Polish (the browser's at
-  first); both remembered by the browser
+  first); both kept by the server (`prefs.json` in its cache folder, View-Shell's
+  `server/prefs.ts`), so they stay after a start on another port or in another browser profile
 - **Help › About Start View**: the version, how it was installed, the configuration
 - the status bar: where the applications open, the update of Start View, the configuration
   file
@@ -176,14 +177,17 @@ applications are then reachable from the network too: use it on a trusted LAN on
 
 `npm run dev` (vite on 4600, the server on 4610), `npm test` (unit tests), `npm run build`,
 then `npm run test:e2e` (the window in Chromium with a mouse and on a tablet; `playwright-core`
-and its Chromium, or `START_VIEW_CHROMIUM=<path>`) and `npm run screenshots` (the manual's
+and its Chromium, else the newest installed in `~/.cache/ms-playwright`, or
+`VIEW_CHROMIUM=<path>`, `START_VIEW_CHROMIUM=<path>`) and `npm run screenshots` (the manual's
 images in `docs/img`, run twice: the Help panel shows the previous ones). The code shared by the
 family (the window, `shell/`; the update, `upgrade/`; the interface manifest) is the submodule
 `src/view-shell/` (the View-Shell repository): after a clone, `git submodule update --init`.
 
 ## Licence
 
-Copyright © 2026 Arkadiusz Raj (hijax_pl). GPL-3.0-only (`LICENSE`).
+Copyright © 2024–2026 Arkadiusz Raj. Freeware: free to use, also commercially, and to pass on
+unmodified; no warranty. The full text: [LICENSE](LICENSE); the components of other authors in
+a package and their licences: its THIRD-PARTY-NOTICES.
 
 
 The interface manifest of every program of the family (the menus, the toolbars, the zones of the window, touch): src/view-shell/docs/manifest-interfejsu.md (the View-Shell repository).
