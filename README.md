@@ -73,7 +73,7 @@ alike (44 px targets on a touch screen, the tooltip also for a held finger).
   window when the start page runs in one (`--app`), else in the browser. It lives on its
   own from then on: it stops when its window is closed (15 s later), and survives the start
   page, which remembers it (`running.json`) and shows it running when opened again
-- **Open** (once it runs): its page in a new tab; **Stop**: ends it (its pages stop working);
+- **Open** (once it runs): its own window in front (Windows), else its page in an app window of Edge, Chrome or Chromium, never a browser tab; **Stop**: ends it (its pages stop working);
   the log button: what it printed since it started (`~/.cache/start-view/logs/<name>.log`)
 - **PC View** is a server, not a page of its own: when its systemd service runs (the `.deb`
   installs one on `:8080`), the tile says *running as a service* and **Open** goes there;
