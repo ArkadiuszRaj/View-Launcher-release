@@ -91,9 +91,14 @@ alike (44 px targets on a touch screen, the tooltip also for a held finger).
   by `pkexec apt-get`, the desktop asking for the password), once it is stopped; one
   installed otherwise (a checkout, the PATH, an AppImage of yours) only a *x.y released* link. The release is looked for first in `<repository>-release` (a public
   repository of the releases only, where `tools/mk_release.sh` publishes when it exists: no
-  token needed; GitHub's answers are kept in `~/.cache/start-view/releases.json`, so a start
-  asks only what may have changed, and an unchanged answer is not counted against GitHub's
-  limit of 60 an hour), then in the repository itself (asked only with a token), private for now: the token is `GITHUB_TOKEN`
+  token needed), read from GitHub's web pages as a browser reads them (View-Shell's
+  `upgrade/server/web.ts`: the redirect of `releases/latest` gives the tag, `releases.atom` the
+  notes with the SHA-256 table, the packages come from `releases/download/<tag>/<file>`), not
+  from api.github.com, whose 60 questions an hour per address without a token ran out for every
+  program behind one router; the answers are kept in `~/.cache/start-view/releases.json` and
+  believed for 12 minutes, F5 (⟳) asks at once. Only when there is no `<repository>-release`
+  the repository itself is asked, by the API and only with a token (its limit, 5000 an hour, the
+  only one said on the tiles), private for now: the token is `GITHUB_TOKEN`
   (or `GH_TOKEN`), `githubToken` of `apps.json`, else that of `gh auth token` (`gh auth
   login`). A fine-grained token needs only *Contents: read-only* of the repositories. Not
   offered on the page for the LAN
