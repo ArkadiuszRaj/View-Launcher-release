@@ -96,7 +96,8 @@ alike (44 px targets on a touch screen, the tooltip also for a held finger).
   notes with the SHA-256 table, the packages come from `releases/download/<tag>/<file>`), not
   from api.github.com, whose 60 questions an hour per address without a token ran out for every
   program behind one router; the answers are kept in `~/.cache/start-view/releases.json` and
-  believed for 12 minutes, F5 (⟳) asks at once. Only when there is no `<repository>-release`
+  believed for 4 minutes and looked at again every 5 minutes (a new release reaches an open page
+  by itself), F5 (⟳) and About's Check for updates ask at once. Only when there is no `<repository>-release`
   the repository itself is asked, by the API and only with a token (its limit, 5000 an hour, the
   only one said on the tiles), private for now: the token is `GITHUB_TOKEN`
   (or `GH_TOKEN`), `githubToken` of `apps.json`, else that of `gh auth token` (`gh auth
