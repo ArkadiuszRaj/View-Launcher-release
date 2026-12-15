@@ -167,7 +167,7 @@ refresh of the page (the ⟳ button), so an application installed meanwhile appe
   any look-up; `args`: more arguments, after the port and the address
 - `url`: an application that already runs (a service on another computer): the tile only
   links to it
-- `hidden`: not on the page
+- `hidden`: not on the page (written by a tile's Hide the tile and View › Tiles too)
 - `githubToken`: for the releases of the private repositories, when neither `GITHUB_TOKEN`
   nor `gh` gives one
 
