@@ -31,6 +31,10 @@ included):
 
 The SHA-256 of every file is in the notes of the release.
 
+The manual as PDF:
+[View-Launcher-manual.pdf](https://github.com/ArkadiuszRaj/View-Launcher-release/releases/latest/download/View-Launcher-manual.pdf),
+[View-Launcher-podrecznik.pdf](https://github.com/ArkadiuszRaj/View-Launcher-release/releases/latest/download/View-Launcher-podrecznik.pdf).
+
 ## Updates
 
 Start View looks for a newer release of itself and offers it in its status bar and in **File › Update Start View**: it fetches it, checks it, installs it and starts it again on the same address. On Windows the installer can replace the files only once Start View is closed: it closes (other windows of it too, asked if open), runs `setup.exe /S` and starts again; its steps in `%LOCALAPPDATA%\start-view\start-view-upgrade.log`. The applications offer their own new versions as well (`upgrade/`: the same code in each), and Start View updates them from their tiles.
@@ -65,7 +69,7 @@ does, from the tile's ⓘ) and the **Help** panel (the manual,
 `docs/manual.md` and `docs/podrecznik.md`, **F1**), the status bar; by mouse and by finger
 alike (44 px targets on a touch screen, the tooltip also for a held finger).
 
-!The window of Start View
+![The window of Start View](img/window.png)
 
 - **a tile** per application: its icon, name, version and where it was found, what it opens;
   the keys **1** to **9** start (or open) the tiles in order
