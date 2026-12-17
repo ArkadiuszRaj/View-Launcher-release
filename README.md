@@ -7,7 +7,7 @@
 <p align="center">The start page of the viewers and tools: the installed ones as tiles, one click starts one</p>
 
 The start page of the viewers and tools: CAD View, PDF View, Part View, Photo View, CIQ View, FITS View,
-GED View, MORSE Editor, CAN View, CAM View, Signal View, Build View, Flow View, Seed View and PC View as tiles, and the SEL tools behind one tile (SELstart), the installed ones with **Start**; a click starts
+GED View, MORSE Editor, CAN View, CAM View, Signal View, Build View, Flow View, Mosaic View, Seed View and PC View as tiles, and the SEL tools behind one tile (SELstart), the installed ones with **Start**; a click starts
 one in a window of its own.
 
 **SELstart** is the same start page with the SEL tools only (SELforge, SELect, SELscope,
