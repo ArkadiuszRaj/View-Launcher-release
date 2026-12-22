@@ -27,7 +27,7 @@ included):
 | Windows, portable | `start-view-<version>-win64.zip` | unzip anywhere, run `start-view.exe` |
 | Debian, Ubuntu | `start-view_<version>_amd64.deb` | `sudo apt install ./start-view_<version>_amd64.deb`; the menu entry, `start-view` on the command line |
 | any Linux | `start-view-<version>-x86_64.AppImage` | `chmod +x` and run it |
-| macOS (Apple silicon) | `start-view-<version>-macos-arm64.tar.gz` | `tar xzf …`, then `./install.sh` in its folder (`--user`: without the password) |
+| macOS (Apple silicon) | `start-view-<version>-macos-arm64.zip` | Start View.app: drag it into Applications; not signed by Apple, so the first time System Settings › Privacy & Security › Open Anyway. For the Terminal: `…-macos-arm64.tar.gz` with `./install.sh` |
 
 The SHA-256 of every file is in the notes of the release.
 
