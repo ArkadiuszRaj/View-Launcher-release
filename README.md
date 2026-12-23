@@ -14,7 +14,9 @@ one in a window of its own.
 SELtrace, Build View, Flow View), built from the same sources. Start View has one tile for it, which starts
 it from the script next to its own (`bin/sel-start.js`, in the packages too). The command
 `sel-start` (or `start-view --set sel`) opens it without Start View, on a port of its own
-(8091); the packages do not put `sel-start` on the PATH yet.
+(8091). The packages give it a shortcut of its own: SELstart in the Start menu (and on the
+desktop when chosen) on Windows, a SELstart entry in the applications menu of the .deb; they do
+not put `sel-start` on the PATH yet.
 
 ## Installing
 
