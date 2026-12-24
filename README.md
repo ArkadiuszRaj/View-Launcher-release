@@ -91,10 +91,14 @@ alike (44 px targets on a touch screen, the tooltip also for a held finger).
   package of the latest release for this system, the AppImage (Linux), the zip (Windows) or
   the tar.gz (macOS), fetched into `~/.local/share/start-view/apps/<command>/` (Windows:
   `%LOCALAPPDATA%\start-view\apps\<command>\`), kept only when its SHA-256 is the one of the
-  release notes; no installation and no administrator. One fetched before and older than the
+  release notes; no installation and no administrator. On macOS a release with the
+  application's `<command>-<version>-macos-<arch>.zip` is installed from it instead:
+  `<Name>.app` into `/Applications` (`~/Applications` when you may not write there), the
+  program in its own window, not a page in the browser. One fetched before and older than the
   latest release gets **Update to x.y**, and so does one put in place by its installer (the
   Windows `setup.exe`, run again silently, for this user only; the `.deb` in `/opt/<command>`,
-  by `pkexec apt-get`, the desktop asking for the password), once it is stopped; one
+  by `pkexec apt-get`, the desktop asking for the password; the macOS application, from the
+  `.zip` again), once it is stopped; one
   installed otherwise (a checkout, the PATH, an AppImage of yours) only a *x.y released* link. The release is looked for first in `<repository>-release` (a public
   repository of the releases only, where `tools/mk_release.sh` publishes when it exists: no
   token needed), read from GitHub's web pages as a browser reads them (View-Shell's
@@ -134,14 +138,15 @@ alike (44 px targets on a touch screen, the tooltip also for a held finger).
 For each application, in this order, the first one found:
 
 1. `command` in `apps.json` (below)
-2. the command in `PATH` (`cad-viewer`, `selforge`, …: the `.deb` installs it in `/usr/bin`)
-3. `/opt/<command>/bin/<command>` (the `.deb`; on macOS the `install.sh` of the tar.gz, or
+2. macOS: `<Name>.app` in `/Applications`, then in `~/Applications`
+3. the command in `PATH` (`cad-viewer`, `selforge`, …: the `.deb` installs it in `/usr/bin`)
+4. `/opt/<command>/bin/<command>` (the `.deb`; on macOS the `install.sh` of the tar.gz, or
    with `--user` `~/.local/opt/<command>/bin/<command>`)
-4. Windows: the installer's `%LOCALAPPDATA%\Programs\<command>`
-5. the package fetched from the GitHub Release (**Download**, above)
-6. a checkout next to this one (and in the folders of `checkouts` in `apps.json`), built:
+5. Windows: the installer's `%LOCALAPPDATA%\Programs\<command>`
+6. the package fetched from the GitHub Release (**Download**, above)
+7. a checkout next to this one (and in the folders of `checkouts` in `apps.json`), built:
    `../CAD-View/bin/cad-viewer.js` with its `dist/`, run with the Node.js of the start page
-7. Linux: `<command>-*.AppImage` in `~/Applications`, `~/.local/bin`, `~/bin`, `~/Downloads`
+8. Linux: `<command>-*.AppImage` in `~/Applications`, `~/.local/bin`, `~/bin`, `~/Downloads`
    (one in `~/Downloads` is not run before a click: its version is read from its name)
 
 The version shown is the application's own `--version`. The look-up is repeated on every
