@@ -7,11 +7,11 @@
 <p align="center">The start page of the viewers and tools: the installed ones as tiles, one click starts one</p>
 
 The start page of the viewers and tools: CAD View, PDF View, Part View, Photo View, CIQ View, FITS View,
-GED View, MORSE Editor, CAN View, CAM View, Signal View, Build View, Flow View, Mosaic View, Seed View and PC View as tiles, and the SEL tools behind one tile (SELstart), the installed ones with **Start**; a click starts
+GED View, MORSE Editor, CAN View, CAM View, Signal View, Build View, Flow View, Mosaic View, Seed View, TERM View and PC View as tiles, and the SEL tools behind one tile (SELstart), the installed ones with **Start**; a click starts
 one in a window of its own.
 
 **SELstart** is the same start page with the SEL tools only (SELforge, with the SELscope
-debugger built in, SELtrace, Build View, Flow View), built from the same sources. Start View has one tile for it, which starts
+debugger built in, SELtrace, Build View, Flow View, TERM View), built from the same sources. Start View has one tile for it, which starts
 it from the script next to its own (`bin/sel-start.js`, in the packages too). The command
 `sel-start` (or `start-view --set sel`) opens it without Start View, on a port of its own
 (8091). The packages give it a shortcut of its own: SELstart in the Start menu (and on the
